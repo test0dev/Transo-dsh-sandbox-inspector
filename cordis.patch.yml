@@ -1,0 +1,10 @@
+- insert:
+    - id: transo-sandbox-inspector
+      name: '@transo/transo-sandbox-inspector'
+      config:
+        maxRetainedCalls: 200
+        maxOutputBytesPerCall: 262144
+        maxInteractivePtySessions: 2
+        ptyMaxDurationMs: 1800000
+        enableInteractivePty: true
+        enableProcessKill: true
