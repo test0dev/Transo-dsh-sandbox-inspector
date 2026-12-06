@@ -59,7 +59,9 @@ pnpm dsh plugin --profile web add /path/to/Transo-dsh-sandbox-inspector
 
 ### 发布新版本
 
-1. 更新 `package.json` 中的 `version`（例如 `0.1.0` -> `0.1.1`）并提交到 `main`；
+> `main` 分支直接跟踪预构建产物 `lib/`，以确保用户即使直接粘贴仓库裸链接（`https://github.com/test0dev/Transo-dsh-sandbox-inspector`）也能直接启用。修改 `src/` 后请务必执行 `pnpm run build` 并将更新后的 `lib/` 一并提交。
+
+1. 执行 `pnpm run build`，更新 `package.json` 中的 `version`（例如 `0.1.0` -> `0.1.1`），连同 `lib/` 一起提交到 `main`；
 2. 推送对应版本的 Git Tag：
 
 ```sh
