@@ -8,9 +8,23 @@ interface IconProps {
 
 export function IconSandbox({ size = 14, className }: IconProps): ReactNode {
   return (
-    <svg width={size} height={size} viewBox="0 0 16 16" fill="none" aria-hidden="true" className={className}>
-      <path d="M8 1.75 13.5 4.8v6.4L8 14.25 2.5 11.2V4.8L8 1.75Z" stroke="currentColor" strokeWidth="1.35" strokeLinejoin="round" />
-      <path d="M2.6 4.9 8 7.95l5.4-3.05M8 7.95v6.2" stroke="currentColor" strokeWidth="1.35" strokeLinejoin="round" />
+    <svg width={size} height={size} viewBox="0 -58 924 924" fill="none" aria-hidden="true" className={className}>
+      <circle cx="461" cy="105" r="73" fill="#c95eff" />
+      <g fill="#a900ff">
+        <circle cx="341" cy="303" r="73" />
+        <circle cx="581" cy="303" r="73" />
+      </g>
+      <g fill="#6b00a1">
+        <circle cx="225" cy="501" r="73" />
+        <circle cx="463" cy="501" r="73" />
+        <circle cx="701" cy="501" r="73" />
+      </g>
+      <g fill="#410063">
+        <circle cx="104" cy="703" r="73" />
+        <circle cx="342" cy="703" r="73" />
+        <circle cx="581" cy="703" r="73" />
+        <circle cx="819" cy="703" r="73" />
+      </g>
     </svg>
   )
 }

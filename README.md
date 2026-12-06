@@ -8,7 +8,37 @@
 - **进程与指标（Processes & Metrics）**：活跃态自动轮询（`手动 / 3s / 5s / 10s`，绝不唤醒空闲沙箱）、CPU/内存趋势曲线（Sparkline）、`envd` 进程列表（`commands.connect` 实时 Attach + 二次确认 Kill）、`.jobs/*.json` 后台作业查看与进程组 Kill、`.transo-worker-runs/*.lock` 并发槽状态以及 `checkpoints/*.json` 阶段检查点概览。
 - **会话文件（Files）**：白名单挂载根浏览、图片内联预览（PNG/JPG/WebP/GIF/SVG）、CSV/TSV 表格预览、JSON 格式化、有界日志尾部读取与一键下载（上限 20 MiB）。
 
-## 开发与测试
+## 快速安装（Transo Desktop 零环境一键装）
+
+本插件的 Release 产物为**预构建、零第三方运行依赖的自包含 `.tgz` 包**，直接复用 Transo Desktop 内置运行时，用户本机**无需安装 Node.js、pnpm 或 Git**。
+
+1. 打开 **Transo Desktop → 插件管理（Plugins）**；
+2. 点击安装，粘贴以下链接即可直接安装最新版本：
+
+```text
+https://github.com/test0dev/Transo-dsh-sandbox-inspector/releases/latest/download/transo-sandbox-inspector.tgz
+```
+
+> 如需锁定指定版本，可前往 [GitHub Releases](https://github.com/test0dev/Transo-dsh-sandbox-inspector/releases) 复制对应版本的 `transo-sandbox-inspector-vX.Y.Z.tgz` 链接。
+
+### 离线 / 内网无法直连 GitHub 时的兜底安装
+
+1. 从 [GitHub Releases](https://github.com/test0dev/Transo-dsh-sandbox-inspector/releases) 下载 `transo-sandbox-inspector.tgz` 到本机；
+2. 在 **Transo Desktop → 插件管理** 中填入该文件的**本地绝对路径**（例如 `/Users/<你>/Downloads/transo-sandbox-inspector.tgz`）即可离线安装，无需访问公网 npm 源。
+
+### 卸载
+
+在 Transo Desktop 插件管理中直接卸载 `@transo/transo-sandbox-inspector`，或在 CLI 环境执行：
+
+```sh
+pnpm dsh plugin --profile web remove @transo/transo-sandbox-inspector
+```
+
+---
+
+## 本地开发与发布（维护者）
+
+### 开发与测试
 
 ```sh
 pnpm install
@@ -17,29 +47,24 @@ pnpm run test
 pnpm run build
 ```
 
-## 安装到 DSH Profile（内部研发）
-
-本地开发链接安装：
+本地链接到 `transo-agent-dsh` 调试：
 
 ```sh
-# 先在插件目录构建产物
+# 在插件目录构建产物
 pnpm install && pnpm run build
 
 # 在 transo-agent-dsh 仓库根目录执行
 pnpm dsh plugin --profile web add /path/to/Transo-dsh-sandbox-inspector
 ```
 
-预构建 tarball 分发（团队内免构建安装）：
+### 发布新版本
+
+1. 更新 `package.json` 中的 `version`（例如 `0.1.0` -> `0.1.1`）并提交到 `main`；
+2. 推送对应版本的 Git Tag：
 
 ```sh
-pnpm run build
-pnpm pack
-# 研发本机执行
-dsh plugin --profile web add ./transo-transo-sandbox-inspector-0.1.0.tgz
+git tag v0.1.1
+git push origin main --tags
 ```
 
-卸载：
-
-```sh
-pnpm dsh plugin --profile web remove @transo/transo-sandbox-inspector
-```
+GitHub Actions（`.github/workflows/release.yml`）会自动完成类型检查、单元测试、自包含打包、零外部依赖校验，并将预构建 `.tgz` 资产发布到 GitHub Release。

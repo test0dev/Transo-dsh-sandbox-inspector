@@ -64,9 +64,12 @@ const hostConfig: UserConfig = {
     neverBundle: [
       /^@deepseek-ai\/cordis(?:\/|$)/,
       /^@transo\/transo-ssh-worker(?:\/|$)/,
+    ],
+    alwaysBundle: [
       /^e2b(?:\/|$)/,
       /^zod(?:\/|$)/,
     ],
+    onlyBundle: false,
   },
 }
 
@@ -88,6 +91,7 @@ const clientConfig: UserConfig = {
   deps: {
     neverBundle: CLIENT_EXTERNALS.map(mod => new RegExp(`^${mod.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}(?:/|$)`)),
     alwaysBundle: [/^@xterm\//],
+    onlyBundle: [/^@xterm\//],
   },
   outputOptions: {
     codeSplitting: false,
