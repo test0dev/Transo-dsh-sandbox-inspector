@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "沙箱观测面板",
+    "description": "实时观测阿里云 Agent Sandbox 执行流、租约状态、交互式 PTY 终端、进程指标与会话文件。"
+  }
+}

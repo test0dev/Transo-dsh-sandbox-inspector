@@ -1,7 +1,8 @@
 {
   "name": "@transo/transo-sandbox-inspector",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "private": true,
+  "author": "Transo",
   "description": "Internal developer observability panel and envd PTY inspector for Aliyun Agent Sandbox",
   "homepage": "https://github.com/test0dev/Transo-dsh-sandbox-inspector#readme",
   "repository": {
@@ -23,12 +24,14 @@
     },
     "./cordis.patch.yml": "./cordis.patch.yml",
     "./icon": "./icon.svg",
+    "./locale/*": "./locale/*",
     "./package.json": "./package.json"
   },
   "files": [
     "lib",
     "cordis.patch.yml",
     "icon.svg",
+    "locale",
     "README.md"
   ],
   "dsh": {
@@ -50,8 +53,7 @@
     "build": "tsdown",
     "typecheck": "tsc --noEmit",
     "watch": "tsdown --watch",
-    "test": "node --import tsx --test tests/*.test.ts",
-    "prepack": "pnpm run build"
+    "test": "node --import tsx --test tests/*.test.ts"
   },
   "engines": {
     "node": ">=22"

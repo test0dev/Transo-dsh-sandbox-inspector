@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Sandbox Inspector",
+    "description": "Real-time observability panel and interactive envd PTY inspector for Aliyun Agent Sandbox."
+  }
+}

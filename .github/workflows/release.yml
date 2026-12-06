@@ -79,6 +79,10 @@ jobs:
               console.error("Missing icon.svg");
               process.exit(1);
             }
+            if (!fs.existsSync("locale/en.json") || !fs.existsSync("locale/zh.json")) {
+              console.error("Missing locale/en.json or locale/zh.json");
+              process.exit(1);
+            }
             console.log("Verified host bundle imports:", [...new Set(imports)]);
           '
           TMP_DIR=$(mktemp -d)
