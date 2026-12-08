@@ -1,0 +1,31 @@
+#!/usr/bin/env sh
+set -eu
+
+if ! command -v pnpm >/dev/null 2>&1; then
+  echo "[pre-commit] pnpm is required for Transo plugins." >&2
+  exit 1
+fi
+
+echo "[pre-commit] Running pnpm build..."
+pnpm build
+
+echo "[pre-commit] Running pnpm typecheck..."
+pnpm typecheck
+
+echo "[pre-commit] Running pnpm test..."
+pnpm test
+
+echo "[pre-commit] Checking that lib/ artifacts are staged and match the fresh build..."
+if ! git diff --quiet -- lib || [ -n "$(git ls-files --others --exclude-standard -- lib)" ]; then
+  echo "[pre-commit] lib/ has unstaged or untracked build artifacts after \`pnpm build\`." >&2
+  echo "[pre-commit] Stage the updated lib/ files (e.g. \`git add lib/\`) and commit again." >&2
+  exit 1
+fi
+
+if ! git ls-files --cached --error-unmatch lib/index.js >/dev/null 2>&1; then
+  echo "[pre-commit] lib/index.js must be tracked and staged in git." >&2
+  exit 1
+fi
+
+echo "[pre-commit] Running strict plugin verification..."
+node scripts/verify-plugin.mjs --pre-commit
