@@ -1,6 +1,6 @@
 {
   "name": "@transo/transo-sandbox-inspector",
-  "version": "0.1.2",
+  "version": "0.1.3",
   "license": "MIT",
   "author": "Transo",
   "packageManager": "pnpm@10.33.4",
@@ -52,7 +52,7 @@
     }
   },
   "scripts": {
-    "prepare": "node scripts/setup-hooks.mjs",
+    "hooks": "node scripts/setup-hooks.mjs",
     "build": "tsdown",
     "typecheck": "tsc --noEmit",
     "watch": "tsdown --watch",

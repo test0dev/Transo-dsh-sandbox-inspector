@@ -64,12 +64,30 @@ if (pkg) {
     fail('Open-source requirement: root LICENSE file is required and must be non-empty.')
   }
 
-  // 2. pnpm & unified build requirement
+  // 2. pnpm, unified build, and Git-install safety requirements
   if (typeof pkg.packageManager !== 'string' || !pkg.packageManager.startsWith('pnpm@')) {
     fail('Package manager requirement: package.json must declare "packageManager": "pnpm@<version>".')
   }
   if (typeof pkg.scripts?.build !== 'string' || pkg.scripts.build.trim() === '') {
     fail('Build requirement: package.json must define "scripts.build" runnable via `pnpm build`.')
+  }
+  for (const forbiddenHook of ['preinstall', 'install', 'postinstall', 'prepare', 'prepack', 'prepublish']) {
+    if (pkg.scripts?.[forbiddenHook] !== undefined) {
+      fail(
+        `Git-install requirement: package.json must NOT define lifecycle script "${forbiddenHook}" ` +
+        '(it forces pnpm to run install/prepare during DSH plugin installation). Use "hooks": "node scripts/setup-hooks.mjs" instead.',
+      )
+    }
+  }
+  for (const depField of ['dependencies', 'peerDependencies', 'optionalDependencies', 'devDependencies']) {
+    const deps = pkg[depField]
+    if (deps && typeof deps === 'object') {
+      for (const [depName, spec] of Object.entries(deps)) {
+        if (typeof spec === 'string' && spec.startsWith('workspace:')) {
+          fail(`Git-install requirement: ${depField}["${depName}"] must not use "${spec}" in a published Git plugin.`)
+        }
+      }
+    }
   }
   for (const forbiddenLock of ['package-lock.json', 'yarn.lock', 'bun.lockb', 'bun.lock']) {
     if (existsSync(resolve(root, forbiddenLock))) {

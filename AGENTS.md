@@ -21,4 +21,4 @@ This repository follows the unified Transo DSH plugin standard defined in `test0
    - Stage and commit `lib/index.js` and all generated outputs under `lib/` together with source changes and the bumped `package.json`.
    - Never ignore `lib/` in `.gitignore`.
 5. **Pre-Commit Hook Enforcement**:
-   - `.githooks/pre-commit` is enabled via `pnpm install` (`prepare` script). Do **not** bypass it with `--no-verify`.
+   - `Run `pnpm hooks` once after cloning to activate `.githooks/pre-commit`. Do **not** add `prepare`/`postinstall` lifecycle scripts (they break DSH Git installation), and do **not** bypass the hook with `--no-verify`.
